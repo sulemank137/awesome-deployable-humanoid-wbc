@@ -1,0 +1,139 @@
+{
+ "_about": "Hand-checked 2026-12-02 against the paper (arXiv HTML/abstract) and the repo README/LICENSE. Keys are GitHub repos (case-insensitive). real = what the paper shows on hardware; time = training compute as stated, with source. not_paper_code = repo is linked by the paper's site but is not that paper's code; kept out of highlights.",
+ "YanjieZe/GMR": {
+  "real": "tool (retargeting library)",
+  "note": "Retargeting, not a controller; pair with a tracker."
+ },
+ "HybridRobotics/whole_body_tracking": {
+  "real": "yes, G1",
+  "note": "Archived. README: trains any LAFAN1 motion without tuning."
+ },
+ "HybridRobotics/supermimic": {
+  "real": "yes, G1 (abstract)",
+  "time": "~1.5 h for 40 LAFAN1 clips (unofficial reimpl., per XMimic paper)"
+ },
+ "LeCAR-Lab/ASAP": {
+  "real": "yes, G1",
+  "note": "README has sim2sim + sim2real deploy guide."
+ },
+ "chungmin99/pyroki": {
+  "real": "tool (kinematics / IK)"
+ },
+ "google-deepmind/mujoco_mpc": {
+  "real": "sim (MPC tool)",
+  "note": "Real transfer only discussed, not shown."
+ },
+ "amazon-far/holosoma": {
+  "real": "yes, G1 (zero-shot)",
+  "note": "Code for OmniRetarget ships inside holosoma."
+ },
+ "OpenTeleVision/TeleVision": {
+  "real": "yes, H1",
+  "note": "Repo is the earlier TeleVision code the Mobile-TV site links as 'TV Code'; Mobile-TV policy code not found.",
+  "not_paper_code": true
+ },
+ "LeCAR-Lab/human2humanoid": {
+  "real": "yes, H1",
+  "note": "No LICENSE file."
+ },
+ "TeleHuman/PBHC": {
+  "real": "yes, G1",
+  "time": "18-27 h per policy (paper)",
+  "note": "No LICENSE file."
+ },
+ "amazon-far/TWIST2": {
+  "real": "yes, G1",
+  "note": "Teleop + data-collection system."
+ },
+ "project-instinct/InstinctLab": {
+  "real": "yes, G1",
+  "licence": "CC BY-NC 4.0"
+ },
+ "MarkFzp/humanplus": {
+  "real": "yes, H1 (+ Inspire hands)",
+  "note": "No LICENSE file."
+ },
+ "GalaxyGeneralRobotics/OpenTrack": {
+  "real": "yes, G1 (zero-shot)",
+  "note": "Real-world deploy code released 2026-05-28 (README)."
+ },
+ "NVlabs/HOVER": {
+  "real": "yes, H1",
+  "note": "H1 hardware wrapper in repo."
+ },
+ "Perkins729/OmniXtreme": {
+  "real": "yes, G1",
+  "note": "Repo = checkpoints + sim2sim eval only; training and C++ real deploy 'planned'."
+ },
+ "GalaxyGeneralRobotics/LATENT": {
+  "real": "yes, G1 (tennis rallies)",
+  "note": "No LICENSE file."
+ },
+ "Sage-PhysicalAI/HoST": {
+  "real": "yes, G1"
+ },
+ "NVlabs/GRAIL": {
+  "real": "yes, G1 (84% pick-up, 90% stairs)",
+  "time": "~30 h full run (fine-tune = 1/5 = 6 h, paper)",
+  "licence": "NVIDIA licence, non-commercial"
+ },
+ "Sage-PhysicalAI/OpenHomie": {
+  "real": "yes, G1",
+  "licence": "CC BY-NC 4.0"
+ },
+ "facebookresearch/spider": {
+  "real": "yes, physical robots (paper Sec. 4.3)",
+  "licence": "CC BY-NC",
+  "note": "Dexterous retargeting tool."
+ },
+ "apple-aiml-research/ml-halo": {
+  "real": "yes, G1 (91% of 360 trials, onboard)",
+  "licence": "Apple licence (use/modify/redistribute)*"
+ },
+ "chengxuxin/expressive-humanoid": {
+  "real": "yes, H1"
+ },
+ "zixuan417/humanoid-general-motion-tracking": {
+  "real": "yes, G1"
+ },
+ "LeCAR-Lab/FALCON": {
+  "real": "yes, G1 + Booster T1"
+ },
+ "OpenTeleVision/AMO": {
+  "real": "yes, G1",
+  "note": "README warns against real-robot use without sim2real expertise."
+ },
+ "fuyichen0725/blinkmimic": {
+  "real": "sim only (G1)",
+  "time": "3.4 min, 1x RTX 4090 (paper); 2.9 min (README, later)"
+ },
+ "Motphys/Uni-SuperMimic": {
+  "real": "sim (reproduction)",
+  "time": "~15 min, 1 GPU (README)"
+ },
+ "amazon-far/fpo-control": {
+  "real": "yes, Booster T1 + G1",
+  "time": "G1 locomotion 23 min on L40S (PPO baseline 19 min, paper)",
+  "note": "No LICENSE file."
+ },
+ "amazon-far/php_parkour": {
+  "real": "yes, G1 (onboard depth)"
+ },
+ "nico-bohlinger/xsoma": {
+  "real": "sim only (real G1 = future work)",
+  "time": "0.77 min 4x H100; 2.50 min 1x H100 (README)"
+ },
+ "kaibohex/muscle-supermimic": {
+  "real": "sim (muscle model)",
+  "time": "6.3 min, 1x RTX 5090, warm caches (README)",
+  "note": "MS-Human-700 model is non-commercial."
+ },
+ "Huy-Quang-Dao/instantTrack": {
+  "real": "sim only (README)",
+  "time": "~3 min, 1 GPU (README)"
+ },
+ "nico-bohlinger/xmimic": {
+  "real": "sim only (real G1 = future work)",
+  "time": "0.86 min 4x H100 (paper)"
+ }
+}
