@@ -3,10 +3,10 @@
 
 Source: the "Loco-Manipulation and Whole-Body-Control" section of
 YanjieZe/awesome-humanoid-robot-learning (README.md, fetched fresh).
-Every column derived here is AUTO (grep of abstracts / READMEs) and must be
-checked by hand before publishing.
+Discovery and licence/stars/file checks are automatic; real robot, training
+time, motion data and notes come from the hand checks in checked.json.
 
-  python3 build.py            # fetch (cached in cache/), write data.json + TABLE.md
+  python3 build.py            # fetch (cached in cache/), write data.json + README.md
 """
 import base64
 import concurrent.futures as cf
@@ -36,17 +36,11 @@ SKIP_REPOS = {"academic-project-page-template", "nerfies.github.io", "nerfies", 
               # dependencies a project page links to, not the paper's own code
               "hybrik", "mjlab"}
 
-ROBOTS = {  # label -> regex (README / abstract)
-    "G1": r"\bG1\b", "H1": r"\bH1(?:-2)?\b", "H2": r"\bH2\b(?!O)", "Booster T1": r"\bT1\b|Booster",
-    "Fourier GR1": r"\bGR-?1\b|Fourier", "Digit": r"\bDigit\b", "Atlas": r"\bAtlas\b",
-    "Galaxea R1": r"Galaxea|\bR1 ?Pro\b", "PNDbotics": r"Adam\b.*PND|PNDbotics", "Go2/quadruped": r"\bGo2\b|\bquadruped",
+DEPLOY_FILES = {  # label -> regex on repo file paths (names only, not contents)
+    "ONNX": r"onnx",
+    "MuJoCo sim2sim": r"sim2sim|sim_to_sim|deploy_mujoco|mujoco.*(?:deploy|play|eval)|(?:deploy|play).*mujoco",
+    "real-robot deploy": r"sim2real|sim_to_real|deploy_real|real_deploy|real_robot|unitree_sdk|hw_wrappers|onboard|/real/|deploy.*(?:g1|h1|t1|robot)",
 }
-DATASETS = {"LAFAN1": r"LAFAN", "AMASS": r"\bAMASS\b", "OMOMO": r"\bOMOMO\b", "Motion-X": r"Motion-?X\b",
-            "PHUMA": r"\bPHUMA\b", "HumanML3D": r"HumanML3D", "100STYLE": r"100STYLE"}
-DEPLOY = {"ONNX": r"\bonnx\b", "sim2sim": r"sim2sim|sim-to-sim|mujoco", "real deploy code": r"sim2real|deploy(?:ment)? (?:on|to) (?:the )?real|real[- ]robot|unitree_sdk|real[-_ ]world deploy"}
-UNIT = r"\d+(?:\.\d+)?\s*(?:min(?:ute)?s?|hours?|hrs?|GPU[- ]hours?)\b"
-# compute claims only: "trains in 15 minutes", "2.9 min of training", "converges within 2 hours"
-TRAIN_TIME = re.compile(rf"[^.\n]{{0,60}}(?:(?:train\w*|converg\w*|learn\w*)[^.\n]{{0,30}}\b(?:in|within|under|takes?|after)\s+(?:about |only |just |~|less than )?{UNIT}|{UNIT}\s+(?:of\s+)?(?:wall[- ]clock\s+)?training)[^.\n]{{0,50}}", re.I)
 
 
 # Hand-checked 2026-12-02 (papers / READMEs). Auto discovery missed these or they are not in the source section.
@@ -186,8 +180,11 @@ def arxiv_meta(ids):
     return meta
 
 
-def tags(text, table, flags=re.I):
-    return [k for k, rx in table.items() if re.search(rx, text or "", flags)]
+def deploy_files(repo, branch):
+    """Which deploy assets the repo's file names show (ONNX, MuJoCo sim2sim, real-robot deploy)."""
+    tree = gh_api(f"repos/{repo}/git/trees/{branch}?recursive=1")
+    paths = [x["path"] for x in tree.get("tree", [])] if isinstance(tree, dict) else []
+    return [k for k, rx in DEPLOY_FILES.items() if any(re.search(rx, p, re.I) for p in paths)]
 
 
 def pick(cands, title):
@@ -248,7 +245,6 @@ def main():
         lic = (info.get("license") or {}).get("spdx_id")
         if lic == "NOASSERTION":
             lic = custom_licence(e["repo"])
-        both = readme + "\n" + e["abstract"]
         e.update({
             "repo_status": "archived" if info.get("archived") else "ok",
             "licence": lic or "none",
@@ -256,10 +252,7 @@ def main():
             "pushed": (info.get("pushed_at") or "")[:10],
             "readme_len": len(readme),
             "code_released": code_bytes(e["repo"]) > 5000,
-            "robots": tags(both, ROBOTS, 0),
-            "datasets": tags(both, DATASETS),
-            "deploy": tags(readme, DEPLOY),
-            "train_time_snippets": [m.group(0).strip() for m in TRAIN_TIME.finditer(both)][:2],
+            "deploy": deploy_files(e["repo"], info.get("default_branch", "main")),
         })
         return e
 
@@ -289,57 +282,70 @@ def write_readme(entries):
     for g in rows:
         c = checked.get(g[0]["repo"].lower(), {})
         g[0]["chk"] = c
-        g[0]["lic_final"] = c.get("licence", g[0]["licence"])
+        lic = c.get("licence", g[0]["licence"])
+        g[0]["lic_final"] = "none found" if lic == "none" else lic
+        g[0]["code_released"] = c.get("released", g[0]["code_released"])
+    excluded = [g for g in rows if g[0]["chk"].get("not_paper_code")]
+    rows = [g for g in rows if not g[0]["chk"].get("not_paper_code")]
     n_src = sum(1 for e in entries if e["venue"] != "not in source section")
     n_code = sum(1 for e in entries if e.get("repo") and e["venue"] != "not in source section")
 
     def link(e):
         return f"[{e['repo']}](https://github.com/{e['repo']})"
 
-    fast = [g[0] for g in rows if "min" in g[0]["chk"].get("time", "")]
+    fast = [g[0] for g in rows if g[0]["chk"].get("fast")]
     hw_ok = [g[0] for g in rows if g[0]["chk"].get("real", "").startswith("yes") and g[0]["code_released"]
-             and not g[0]["chk"].get("not_paper_code")
-             and g[0]["lic_final"].rstrip("*") in PERMISSIVE]
-    no_lic = [g[0] for g in rows if g[0]["lic_final"] == "none" and g[0]["code_released"]]
+             and g[0]["chk"].get("deploy_code") and g[0]["lic_final"].rstrip("*") in PERMISSIVE]
+    no_lic = [g[0] for g in rows if g[0]["lic_final"] == "none found" and g[0]["code_released"]]
+    sonic = [g[0] for g in rows if re.search(r"SONIC|GR00T-WholeBodyControl", g[0]["chk"].get("real", "") + " " + g[0]["chk"].get("note", ""))]
     nc = [g[0] for g in rows if "non-commercial" in g[0]["lic_final"].lower() or "BY-NC" in g[0]["lic_final"]]
 
     L = [open(os.path.join(HERE, "HEADER.md")).read().rstrip(), "",
          f"**Coverage:** {n_src} papers in the WBC section of the source list -> code repo found for {n_code}; "
          f"{len(rows)} repos in the table (including {sum(1 for e in entries if e['venue'] == 'not in source section')} "
-         f"fast trackers added by hand). {sum(1 for g in rows if g[0]['chk'])} rows hand-checked (✓).", "",
+         f"fast trackers added by hand). {sum(1 for g in rows if g[0]['chk'].get('real'))} rows hand-checked (✓).", "",
          "## Trains in minutes (checked)", "", "| Repo | Training time (as stated) | Real robot | Licence |", "|---|---|---|---|"]
     L += [f"| {link(e)} | {cell(e['chk']['time'])} | {cell(e['chk'].get('real', ''))} | {e['lic_final']} |" for e in fast]
-    L += ["", "## Shown on hardware + permissive licence + code released (checked)", "",
-          "Hardware = the paper shows it; it does not mean the repo ships the deploy stack (see Notes).", ""]
+    L += ["", "## Real humanoid + permissive licence + real-robot deploy code (checked)", "",
+          "The paper shows it on hardware, the code licence allows reuse, and the repo (or a companion repo it links) ships "
+          "real-robot deploy code. Check the motion-data licence separately (see Watch out).", ""]
     L += [f"- {link(e)} — {cell(e['chk']['real'])}, {e['lic_final']}" + (f" — {cell(e['chk']['note'])}" if e['chk'].get('note') else "") for e in hw_ok]
     L += ["", "## Watch out", "",
-          f"- **No LICENSE file** ({len(no_lic)} released repos): no reuse rights are granted, however popular. "
+          f"- **No licence found** ({len(no_lic)} released repos: no LICENSE file and none stated in the README): default "
+          "copyright applies, so reuse needs the authors' permission, however popular the repo. "
           "Top ones: " + ", ".join(link(e) + f" ({e['stars']}★)" for e in no_lic[:6]) + ".",
           f"- **Non-commercial code** ({len(nc)}): " + ", ".join(link(e) for e in nc) + ".",
           "- **Motion data:** LAFAN1 is CC BY-NC-ND 4.0 (ubisoft-laforge-animation-dataset README). AMASS is for "
           "non-commercial scientific research only, and its licence explicitly bans training networks for commercial "
           "use (amass.is.tue.mpg.de/license.html). A policy trained on either is not product-safe, whatever the code licence.",
+          f"- **SONIC dependency** ({len(sonic)} rows): these run on NVIDIA's SONIC "
+          "([GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl)) as the low-level controller. Its code "
+          "is Apache-2.0, but the model weights are under the NVIDIA Open Model License; read those terms before product use.",
           "- **Training times are not comparable** across rows: different GPUs, motion sets and stopping targets.", "",
           "## Full table", "",
-          "✓ = hand-checked row. Unchecked rows: *Robots / Motion data / Deploy signals* are keyword hits on the README "
-          "and abstract, not verified. Released = GitHub counts > 5 KB of non-web code. Licence `none` = no LICENSE file. "
-          "`*` = read from the LICENSE file (GitHub did not classify it). 🌟 = highlighted by the source list's curator.", "",
-          "| Paper | Code | Licence | ★ | Released | Real robot | Train time | Robots | Motion data | Deploy signals | Notes |",
-          "|---|---|---|---:|---|---|---|---|---|---|---|"]
+          "✓ = hand-checked against the paper and repo (real robot, training time, motion data, notes). "
+          "Released = GitHub counts > 5 KB of non-web code. Licence: SPDX id from GitHub; `*` = read from a LICENSE file "
+          "GitHub did not classify; `(README)` = stated only in the README; `none found` = no LICENSE file and nothing in the "
+          "README. Deploy files = file names in the repo matching ONNX / MuJoCo sim2sim / real-robot deploy patterns "
+          "(names only; open the repo to confirm). 🌟 = highlighted by the source list's curator.", "",
+          "| Paper | Code | Licence | ★ | Released | Real robot | Train time | Motion data | Deploy files | Notes |",
+          "|---|---|---|---:|---|---|---|---|---|---|"]
     for g in rows:
         e, c = g[0], g[0]["chk"]
         papers = "<br>".join(f"{'🌟 ' if p.get('starred') else ''}[{cell(p['title'])}]"
                              f"({p['paper'] or p['website'] or 'https://github.com/' + p['repo']}) ({p['venue']})" for p in g)
-        tt = c.get("time") or "; ".join(e["train_time_snippets"])[:120]
         arch = " (archived)" if e["repo_status"] == "archived" else ""
-        arch += " ⚠ not this paper's code" if c.get("not_paper_code") else ""
+        real = ("✓ " + cell(c["real"])) if c.get("real") else "not checked"
         L.append(f"| {papers} | {link(e)}{arch} | {e['lic_final']} | {e['stars']} | {'yes' if e['code_released'] else 'no code yet'} "
-                 f"| {('✓ ' + cell(c['real'])) if c else ''} | {cell(tt)} | {', '.join(e['robots'])} | {', '.join(e['datasets'])} "
+                 f"| {real} | {cell(c.get('time', ''))} | {cell(c.get('data', ''))} "
                  f"| {', '.join(e['deploy'])} | {cell(c.get('note', ''))} |")
+    if excluded:
+        L += ["", "Left out: repos a paper's site links that are not that paper's code: " + ", ".join(
+            f"{link(g[0])} (linked by {cell(g[0]['title'])})" for g in excluded) + "."]
     L += ["", "---", "", "Generated by `build.py` from the source list + GitHub API + arXiv pages; hand checks live in "
           "`checked.json`. Stars and licences as of the build date. Corrections welcome as PRs to `checked.json`.", ""]
     open(os.path.join(HERE, "README.md"), "w").write("\n".join(L))
-    print(f"entries={len(entries)} with_repo={n_code} rows={len(rows)} checked={sum(1 for g in rows if g[0]['chk'])} -> README.md")
+    print(f"entries={len(entries)} with_repo={n_code} rows={len(rows)} checked={sum(1 for g in rows if g[0]['chk'].get('real'))} excluded={len(excluded)} -> README.md")
 
 
 if __name__ == "__main__":

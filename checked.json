@@ -1,31 +1,41 @@
 {
- "_about": "Hand-checked 2026-12-02 against the paper (arXiv HTML/abstract) and the repo README/LICENSE. Keys are GitHub repos (case-insensitive). real = what the paper shows on hardware; time = training compute as stated, with source. not_paper_code = repo is linked by the paper's site but is not that paper's code; kept out of highlights.",
+ "_about": "Hand-checked 2026-12-02 against the paper (arXiv HTML/abstract) and the repo README/LICENSE. Keys are GitHub repos (case-insensitive). real = what the paper shows on hardware; time = training compute as stated, with source. licence = overrides GitHub's detection (read from LICENSE file or README, 2026-12-02). data = motion data the method trains on. not_paper_code = repo is linked by the paper's site but is not that paper's code; kept out of highlights. fast = humanoid policy training stated in minutes (curated highlight). released = overrides the code-size check. deploy_code = real-robot deploy code ships in the repo or a linked companion repo (from README, checked).",
  "YanjieZe/GMR": {
   "real": "tool (retargeting library)",
-  "note": "Retargeting, not a controller; pair with a tracker."
+  "note": "Retargeting, not a controller; pair with a tracker.",
+  "data": "n/a (tool)"
  },
  "HybridRobotics/whole_body_tracking": {
   "real": "yes, G1",
-  "note": "Archived. README: trains any LAFAN1 motion without tuning."
+  "note": "Archived. Deploy (sim2sim / sim2real) via HybridRobotics/motion_tracking_controller.",
+  "data": "LAFAN1 (+ Reallusion animation, prior-work clips)",
+  "deploy_code": true
  },
  "HybridRobotics/supermimic": {
   "real": "yes, G1 (abstract)",
-  "time": "~1.5 h for 40 LAFAN1 clips (unofficial reimpl., per XMimic paper)"
+  "time": "3 h on 1x H100 to pass SONIC's return; 9.8 h on 2 GPUs to zero failures (project page, abstract)",
+  "data": "BONES-SEED (264.56 h)"
  },
  "LeCAR-Lab/ASAP": {
   "real": "yes, G1",
-  "note": "README has sim2sim + sim2real deploy guide."
+  "note": "README has sim2sim + sim2real deploy guide.",
+  "data": "human videos (retargeted)",
+  "deploy_code": true
  },
  "chungmin99/pyroki": {
-  "real": "tool (kinematics / IK)"
+  "real": "tool (kinematics / IK)",
+  "data": "n/a (tool)"
  },
  "google-deepmind/mujoco_mpc": {
   "real": "sim (MPC tool)",
-  "note": "Real transfer only discussed, not shown."
+  "note": "Real transfer only discussed, not shown.",
+  "data": "n/a (tool)"
  },
  "amazon-far/holosoma": {
   "real": "yes, G1 (zero-shot)",
-  "note": "Code for OmniRetarget ships inside holosoma."
+  "note": "OmniRetarget code ships inside holosoma; sim2real inference pipeline included.",
+  "data": "OMOMO + LAFAN1 + own mocap",
+  "deploy_code": true
  },
  "OpenTeleVision/TeleVision": {
   "real": "yes, H1",
@@ -34,106 +44,733 @@
  },
  "LeCAR-Lab/human2humanoid": {
   "real": "yes, H1",
-  "note": "No LICENSE file."
+  "licence": "CC BY-NC 4.0 (LICENSE-CC-BY-NC-4.0.md)",
+  "data": "AMASS"
  },
  "TeleHuman/PBHC": {
   "real": "yes, G1",
   "time": "18-27 h per policy (paper)",
-  "note": "No LICENSE file."
+  "licence": "CC BY-NC 4.0 (LICENSE-CC-BY-NC-4.0.md)",
+  "data": "human videos (retargeted) + AMASS + LAFAN1"
  },
  "amazon-far/TWIST2": {
   "real": "yes, G1",
-  "note": "Teleop + data-collection system."
+  "note": "Teleop + data system; sim2real via modified unitree_sdk2; onboard code still being cleaned (README).",
+  "data": "AMASS + OMOMO + own mocap",
+  "deploy_code": true
  },
  "project-instinct/InstinctLab": {
   "real": "yes, G1",
-  "licence": "CC BY-NC 4.0"
+  "licence": "CC BY-NC 4.0",
+  "data": "own mocap (Deep Whole-body Parkour); AMASS + internet videos (Embrace Collisions)"
  },
  "MarkFzp/humanplus": {
   "real": "yes, H1 (+ Inspire hands)",
-  "note": "No LICENSE file."
+  "data": "AMASS (+ own shadowing teleop demos for HIT)"
  },
  "GalaxyGeneralRobotics/OpenTrack": {
   "real": "yes, G1 (zero-shot)",
-  "note": "Real-world deploy code released 2026-05-28 (README)."
+  "note": "Real-world deploy code released 2026-05-28 (README).",
+  "data": "AMASS + LAFAN1",
+  "deploy_code": true
  },
  "NVlabs/HOVER": {
   "real": "yes, H1",
-  "note": "H1 hardware wrapper in repo."
+  "note": "H1 hardware wrapper in repo.",
+  "data": "AMASS",
+  "deploy_code": true
  },
  "Perkins729/OmniXtreme": {
   "real": "yes, G1",
-  "note": "Repo = checkpoints + sim2sim eval only; training and C++ real deploy 'planned'."
+  "note": "Repo = checkpoints + sim2sim eval only; training and C++ real deploy 'planned'.",
+  "data": "LAFAN1 + AMASS + MimicKit + Reallusion"
  },
  "GalaxyGeneralRobotics/LATENT": {
   "real": "yes, G1 (tennis rallies)",
-  "note": "No LICENSE file."
+  "data": "own mocap (tennis skill fragments)"
  },
  "Sage-PhysicalAI/HoST": {
-  "real": "yes, G1"
+  "real": "yes, G1",
+  "data": "none (RL from scratch)",
+  "note": "README: hardware tips only, no deploy code."
  },
  "NVlabs/GRAIL": {
   "real": "yes, G1 (84% pick-up, 90% stairs)",
   "time": "~30 h full run (fine-tune = 1/5 = 6 h, paper)",
-  "licence": "NVIDIA licence, non-commercial"
+  "licence": "NVIDIA licence, non-commercial",
+  "data": "generated videos -> 4D HOI (retargeted), on pretrained SONIC"
  },
  "Sage-PhysicalAI/OpenHomie": {
   "real": "yes, G1",
-  "licence": "CC BY-NC 4.0"
+  "licence": "CC BY-NC 4.0",
+  "data": "none (RL, no MoCap)"
  },
  "facebookresearch/spider": {
   "real": "yes, physical robots (paper Sec. 4.3)",
   "licence": "CC BY-NC",
-  "note": "Dexterous retargeting tool."
+  "note": "Dexterous retargeting tool.",
+  "data": "n/a (tool)"
  },
  "apple-aiml-research/ml-halo": {
   "real": "yes, G1 (91% of 360 trials, onboard)",
-  "licence": "Apple licence (use/modify/redistribute)*"
+  "licence": "Apple licence (use/modify/redistribute)*",
+  "data": "synthetic (Kimodo-generated) + LAFAN1"
  },
  "chengxuxin/expressive-humanoid": {
-  "real": "yes, H1"
+  "real": "yes, H1",
+  "data": "CMU MoCap"
  },
  "zixuan417/humanoid-general-motion-tracking": {
-  "real": "yes, G1"
+  "real": "yes, G1",
+  "data": "AMASS + LAFAN1",
+  "note": "README: research-use disclaimer, no real-robot deploy guide."
  },
  "LeCAR-Lab/FALCON": {
-  "real": "yes, G1 + Booster T1"
+  "real": "yes, G1 + Booster T1",
+  "data": "AMASS (upper-body targets)",
+  "deploy_code": true,
+  "note": "sim2sim + sim2real scripts (unitree_sdk2_python, Booster SDK)."
  },
  "OpenTeleVision/AMO": {
   "real": "yes, G1",
-  "note": "README warns against real-robot use without sim2real expertise."
+  "note": "README warns against real-robot use without sim2real expertise.",
+  "data": "AMASS (arm motions) + trajectory-optimisation data"
  },
  "fuyichen0725/blinkmimic": {
   "real": "sim only (G1)",
-  "time": "3.4 min, 1x RTX 4090 (paper); 2.9 min (README, later)"
+  "time": "3.4 min, 1x RTX 4090 (paper); 2.9 min (README, later)",
+  "data": "LAFAN1",
+  "fast": true
  },
  "Motphys/Uni-SuperMimic": {
   "real": "sim (reproduction)",
-  "time": "~15 min, 1 GPU (README)"
+  "time": "~15 min, 1 GPU (README)",
+  "data": "LAFAN1 + BONES-SEED",
+  "fast": true
  },
  "amazon-far/fpo-control": {
   "real": "yes, Booster T1 + G1",
   "time": "G1 locomotion 23 min on L40S (PPO baseline 19 min, paper)",
-  "note": "No LICENSE file."
+  "data": "LAFAN1 (G1 tracking); none (locomotion)",
+  "fast": true
  },
  "amazon-far/php_parkour": {
-  "real": "yes, G1 (onboard depth)"
+  "real": "yes, G1 (onboard depth)",
+  "data": "human motion clips retargeted via OmniRetarget (source not named)",
+  "note": "Holosoma-based; README covers sim2sim only."
  },
  "nico-bohlinger/xsoma": {
   "real": "sim only (real G1 = future work)",
-  "time": "0.77 min 4x H100; 2.50 min 1x H100 (README)"
+  "time": "0.77 min 4x H100; 2.50 min 1x H100 (README)",
+  "data": "none (velocity tracking, no motion data)",
+  "fast": true
  },
  "kaibohex/muscle-supermimic": {
   "real": "sim (muscle model)",
   "time": "6.3 min, 1x RTX 5090, warm caches (README)",
-  "note": "MS-Human-700 model is non-commercial."
+  "note": "MS-Human-700 model is non-commercial.",
+  "data": "AMASS (KIT subset, 972 clips)",
+  "fast": true
  },
  "Huy-Quang-Dao/instantTrack": {
   "real": "sim only (README)",
-  "time": "~3 min, 1 GPU (README)"
+  "time": "~3 min, 1 GPU (README)",
+  "data": "LAFAN1",
+  "fast": true
  },
  "nico-bohlinger/xmimic": {
   "real": "sim only (real G1 = future work)",
-  "time": "0.86 min 4x H100 (paper)"
+  "time": "0.86 min 4x H100 (paper)",
+  "data": "LAFAN1",
+  "fast": true
+ },
+ "Sage-PhysicalAI/AdaMimic": {
+  "licence": "CC BY-NC-SA 4.0 (README)",
+  "real": "yes, G1",
+  "data": "single reference motion per task from human video (GVHMR), keyframe-edited",
+  "note": "Isaac Gym; training code only, no real deploy code; README licence CC BY-NC-SA 4.0"
+ },
+ "zjwzcx/ReactiveBFM": {
+  "licence": "CC BY-NC-SA 4.0 (README)",
+  "real": "yes, G1 (off-board RTX 4090 workstation)",
+  "data": "100STYLE + AMASS-HumanML3D + Kungfu (sim-curated) + 10k PhysHSI reach trajectories",
+  "note": "G1 sim2sim/sim2real deploy included; tracker from ScaleBFM",
+  "time": "planner: 1x RTX 4090 within 48 h; BFM tracker: 64 GPUs about 10 days (paper)"
+ },
+ "Renforce-Dynamics/MultiModalWBC": {
+  "licence": "BSD-3-Clause badge (README), no LICENSE file",
+  "real": "yes, G1",
+  "data": "LAFAN1 + 100STYLE (GMR-retargeted)",
+  "note": "Isaac Lab training; no real-robot deploy code in README"
+ },
+ "Ming827/any2any_sonic2Oli": {
+  "licence": "Apache-2.0 code (README), no LICENSE file; weights: NVIDIA Open Model License",
+  "real": "yes, LimX Oli",
+  "data": "AMASS (retargeted via GMR)",
+  "note": "only SONIC G1->Oli instance; training only, no Oli deploy code; README says Apache-2.0, no licence detected",
+  "time": "each adaptation ~22.5 h wall-clock on 4x A100 (paper); real Sonic2Oli policy 90 GPU-hours (Fig. 8)"
+ },
+ "BeingBeyond/BumbleBee": {
+  "licence": "MIT badge (README), no LICENSE file",
+  "real": "yes, G1",
+  "data": "AMASS (retargeted, PHC-filtered) + real-robot data for delta-action model",
+  "note": "README: code not released ('We will release our code soon')"
+ },
+ "BeingBeyond/Being-0": {
+  "licence": "MIT badge (README), no LICENSE file",
+  "real": "yes, H1-2 + Inspire hands + active ZED-mini neck",
+  "data": "teleop demos (Apple Vision Pro, ACT skills) + RL locomotion; VLM grounding data",
+  "note": "agent framework (VLM + skill library); README: code not released yet"
+ },
+ "JianuoCao/CLAW": {
+  "licence": "CC BY 4.0 badge (README), no LICENSE file",
+  "real": "tool (data-generation pipeline); sim only, no hardware experiment",
+  "data": "generated by SONIC kinematic planner motion primitives (no mocap)",
+  "note": "built on GR00T-WholeBodyControl/SONIC; MuJoCo web demo; outputs G1 motion-language data"
+ },
+ "bethalageetachandraraju/h2_compact": {
+  "licence": "MIT badge (README), no LICENSE file",
+  "real": "yes, G1 (23-DoF)",
+  "data": "own human-human co-carry demos (RGB video + F/T) for intent model; locomotion by RL",
+  "note": "repo: intent model + sensor/ROS code; robot side uses Unitree stock LocoClient; RL locomotion training section empty"
+ },
+ "wendell0218/Movens-Zero": {
+  "licence": "not yet specified (README)",
+  "real": "yes, G1",
+  "data": "Movens-5M (own; web videos reconstructed and retargeted to G1)",
+  "note": "motion generator; sim2real via GPU server + onboard WBC; no code licence, Qwen research licence"
+ },
+ "visualmimic/VisualMimic": {
+  "real": "yes, G1",
+  "data": "AMASS + OMOMO (GMR-retargeted)",
+  "note": "README: only sim2sim + checkpoints; tracker/policy training and sim2real code unreleased"
+ },
+ "OpenDriveLab/EgoHumanoid": {
+  "real": "yes, G1 (Dex3 hands)",
+  "data": "egocentric human demos + G1 teleop demos",
+  "note": "VLA (openpi) on GR00T-WholeBodyControl low-level (SONIC weights: NVIDIA Open Model License); real deploy code included",
+  "deploy_code": true
+ },
+ "NJU3DV-HumanoidGroup/MakeTrackingEasy": {
+  "real": "tool (neural motion retargeting for G1); no real-robot experiment reported",
+  "data": "SMPL human motion (GMR-retargeted + ~30k physics-refined pairs); source corpus not named, test set from AMASS",
+  "note": "README: inference + checkpoint only; training code and CEPR dataset not released"
+ },
+ "RunpeiDong/HumanUP": {
+  "real": "yes, G1",
+  "data": "none (RL from scratch; Stage II tracks Stage-I discovered motion)",
+  "note": "Isaac Gym sim training only per README; no real-robot deploy code"
+ },
+ "amazon-far/PRISM": {
+  "real": "yes, G1 (29-DoF)",
+  "data": "human videos (few real clips expanded by video-to-video generation, reconstructed + retargeted)",
+  "note": "real-robot deploy on sim2real branch; built on HoloSoma",
+  "deploy_code": true
+ },
+ "GalaxyGeneralRobotics/Click-and-Traverse": {
+  "real": "yes, G1",
+  "data": "none (RL in 3D indoor scene crops + procedural obstacles)",
+  "note": "real-world deploy code (SLAM + G1 policy) and ONNX export included; MuJoCo/Brax",
+  "deploy_code": true
+ },
+ "HybridRobotics/Ego-VCP": {
+  "real": "yes, G1",
+  "data": "none (demonstration-free random offline sim dataset)",
+  "note": "Isaac Lab sim workflow (collect, train world model, plan); no real-robot deploy code in README"
+ },
+ "leggedrobotics/hoi-retarget": {
+  "real": "tool (HOI retargeting + dataset); sim only (G1, H2)",
+  "data": "OMOMO + ParaHome + NeuralDome + CoRoleHOI + I'm-HOI (HOI capture, retargeted)",
+  "note": "retargeting pipeline + dataset; RL refiner is explicitly not a deployable controller"
+ },
+ "OpenMOSS/FRoM-W1": {
+  "real": "yes, H1 + G1",
+  "data": "AMASS (RL tracker) + HumanML3D-X / Motion-X text-motion (generator)",
+  "note": "real deploy via RoboJuDo submodule; tracker via human2humanoid (Isaac Gym)",
+  "deploy_code": true
+ },
+ "OpenHelix-Team/OpenTrajBooster": {
+  "real": "yes, G1",
+  "data": "Agibot-World Beta (retargeted to G1, ~35 h sim) + 10 min G1 teleop",
+  "note": "real G1 deploy + teleop code included (HOMIE low-level, GR00T N1.5 VLA)"
+ },
+ "Open-X-Humanoid/HEX": {
+  "real": "yes, TianGong 2.0 + TianGong 3.0",
+  "data": "teleop data: in-house TianGong/TianYi + Humanoid Everyday + AgiBot World (G1-retargeted) + RoboCOIN Leju",
+  "note": "README: Tiangong RL low-level WBC not open-sourced (commercial); VLA code only",
+  "time": "about 1K A100 GPU hours for 200k-step pretraining (paper)"
+ },
+ "LambdaHumanoid/openlambda": {
+  "real": "yes, G1 + BrainCo Revo2 hands",
+  "data": "egocentric human data (own HumanVerse 500 h + public hand datasets) + G1 robot demos",
+  "note": "VLA over external SONIC WBC; G1 inference runtime released, G1 task checkpoint not provided"
+ },
+ "behavior-robot-suite/brs-algo": {
+  "real": "yes, Galaxea R1 (wheeled dual-arm, 4-DoF torso; not legged)",
+  "data": "own teleop demos (JoyLo)",
+  "note": "algorithm repo; robot control code in brs-ctrl; wheeled base, not a legged WBC"
+ },
+ "TeleHuman/ALMI-Open": {
+  "real": "yes, H1-2",
+  "data": "AMASS (PHC-retargeted, upper body)",
+  "note": "README: real deployment code not released; only MuJoCo sim2sim for ALMI-X model"
+ },
+ "greenvla/GreenVLA": {
+  "real": "yes, Green humanoid (upper body only, 32 DoF) + bimanual arms",
+  "data": "~3,000 h robot demos (open datasets) + own Green Humanoid 48 h",
+  "note": "generalist manipulation VLA, not WBC; released checkpoints are Bridge/Fractal/CALVIN, no humanoid"
+ },
+ "LeCAR-Lab/wococo": {
+  "real": "yes, humanoid (paper does not name model; code uses Unitree H1 h1.urdf)",
+  "data": "none (RL, no motion priors)",
+  "note": "CC BY-NC 4.0; Isaac Gym; one example task released; real tests used mocap state"
+ },
+ "xiaohu-art/Weave": {
+  "real": "sim only (G1 + Inspire hands)",
+  "data": "OMOMO (captured HOI, contact-aware retargeted)",
+  "note": "Isaac Lab training; policy uses ground-truth odometry/object pose, no sim2real"
+ },
+ "yjy0625/mobipi": {
+  "real": "yes, custom wheeled bimanual mobile manipulator (2x Kinova Gen3); not a humanoid",
+  "data": "teleop demos (30-50 real per task; 300 MimicGen sim per task)",
+  "note": "out of scope: policy mobilization (base placement), no humanoid or WBC; sim code only",
+  "time": "3DGS scene model about 15 min on 1x RTX 4090; BO pose search about 6 min (paper)"
+ },
+ "Roboparty/P-BFM": {
+  "real": "yes, G1 + RealSense D435i",
+  "data": "LAFAN1 (40 flat-ground sequences)",
+  "note": "MJLab; ONNX export + inference/deploy docs; README: RP1 port hardware validation pending",
+  "time": "192M env steps on 8x H200 in approximately 10 hours (paper)"
+ },
+ "tianshuwu/SUGAR": {
+  "real": "yes, G1",
+  "data": "own human videos (100 per task, reconstructed)",
+  "note": "README: training + checkpoints; video-processing and sim2sim pipelines unreleased, no real deploy code",
+  "time": "per task: Refiner and Tracker about 20 GPU hours each, Command Generator about 5 GPU hours, 1x RTX 5090 (paper)"
+ },
+ "chrisyrniu/humanoid-touch-dream": {
+  "real": "yes, humanoid with tactile dexterous hands (paper unnamed; README: G1 + Inspire DFTP hands)",
+  "data": "AMASS (retargeted arm motions for lower-body RL) + VR teleop demos",
+  "note": "real G1 deploy, teleop and WBC (submodule) code included",
+  "deploy_code": true
+ },
+ "Tsinghua-MARS-Lab/OMG": {
+  "real": "yes, G1 (with pretrained HoloMotion tracker)",
+  "data": "OMG-Data 1,174.66 h curated public mocap (AMASS, LAFAN1, OMOMO, 100STYLE, HumanML, MotionGV, ...)",
+  "note": "motion generator, not a tracker; tracking by HoloMotion; ONNX/TensorRT export, G1 deploy docs",
+  "time": "under 10 hours on 8x A800 (paper)",
+  "deploy_code": true
+ },
+ "chenyizhi123/Zeta0": {
+  "real": "yes, G1 + two dexterous hands (SONIC low-level)",
+  "data": "teleop demos (700 in sim benchmark; real G1 per-task demos)",
+  "note": "world-action VLA over SONIC; real G1 deploy code (vendored gear_sonic_deploy) included",
+  "time": "sim model: 40k updates about 37 h on 2x 80 GB GPUs; GR00T variant about 50 h on 2x H200 (paper)",
+  "deploy_code": true
+ },
+ "OpenHLM-project/OpenHLM": {
+  "real": "yes, G1 + ChangingTek grippers",
+  "data": "G1 whole-body teleop demos + stationary teleop + HuMI demos",
+  "note": "VLA over SONIC low-level; teleop, data collection and G1 deploy stack included",
+  "time": "approximately 24 hours on 4x A800 (paper)",
+  "deploy_code": true
+ },
+ "junhengl/mpc-rl": {
+  "real": "yes, Westwood Robotics Themis V2",
+  "data": "none (RL with training-time MPC guidance)",
+  "note": "README: training envs + MPC solver only, no hardware deploy code; mjlab",
+  "time": "locomotion policy: 15k iterations under 6 hours, 1x RTX 5090 desktop (paper)"
+ },
+ "Humanoid-SkillBlender/SkillBlender": {
+  "real": "partial: H1 primitive skills only (appendix sanity check); high-level tasks sim only",
+  "data": "none (RL, no motion priors)",
+  "note": "README TODO: sim2sim/sim2real code not released; Isaac Gym required",
+  "time": "12-24 h (easy tasks), 24-72 h (harder) on a single RTX 4090/A6000/A100 (paper App.)"
+ },
+ "noitom-robotics/AdaPT": {
+  "real": "yes, G1 + Dobot Atom",
+  "data": "broadcast tennis videos (GVHMR + GMR retargeted) + own pro-athlete mocap",
+  "note": "README: only stage-1 serve-tracking training released; no deploy code"
+ },
+ "lzyang2000/perceptive_cbf_rl": {
+  "real": "yes, G1 (head depth camera)",
+  "data": "BONES-SEED (Bones Studio) dodging clips, 1 min 43 s, as AMP prior",
+  "note": "real-robot deploy stack + ONNX ckpts included; mjlab",
+  "deploy_code": true
+ },
+ "xpeng-robotics/UniT": {
+  "real": "yes, XPENG IRON-R01-1.11 (upper-body VLA: arms, hands, waist, head)",
+  "data": "EgoDex human demos + 32k proprietary robot trajectories; RoboCasa GR1 sim",
+  "note": "VLA, not a WBC controller; README: real-world deploy stack not yet released"
+ },
+ "ldt29/HAIC": {
+  "real": "yes, G1",
+  "data": "own optical mocap of human-object interactions (retargeted to G1)",
+  "note": "sim2sim deploy code in separate HOIC-baseline repo; setup docs pending",
+  "time": "about 8 h on 1x RTX 4090 (paper)"
+ },
+ "purdue-tracelab/PACE-ICRA2026": {
+  "real": "yes, Booster T1 (forearm replaced by 3D-printed paddle mount)",
+  "data": "none (RL from scratch, reward-based)",
+  "note": "sim training only; hardware uses Vicon mocap for ball/robot pose; renamed from TTRL-ICRA2026"
+ },
+ "marmotlab/APEX": {
+  "real": "humanoid sim only (G1); real only on Unitree Go2 quadruped",
+  "data": "retargeted animal mocap + locomotion datasets (quadruped); MimicKit G1 clips (humanoid sim)",
+  "note": "humanoid results sim-only; Isaac Gym; sim2real code is for Go2",
+  "time": "about 30 min (<=2000 iterations) on 1x RTX 4090, reference-free quadruped policies (paper)"
+ },
+ "Skevinci/coordex": {
+  "real": "sim only (hardware = open-loop joint-trajectory replay on G1+Dex3-1, not the policy)",
+  "data": "sim VR teleop references (Apple Vision Pro, Isaac Lab) + ManipTrans-style retargeted hand-object motions",
+  "note": "README: rollout with released checkpoints only; no training scripts documented"
+ },
+ "lok-i/vibe": {
+  "real": "yes, G1 (head RealSense D435i)",
+  "data": "frozen SONIC tracker + per-task refs: in-house clips, GRAIL, OmniRetarget",
+  "note": "hardware deploy code in separate repo drcl-deploy/vibe_ws; ONNX export",
+  "time": "under two days on RTX 3090 / RTX 5090 / L40S (paper)",
+  "deploy_code": true
+ },
+ "wyhuai/HumanX": {
+  "real": "yes, G1",
+  "data": "human videos (GVHMR + retargeted, XGen-augmented)",
+  "note": "README: simulation reproduction only; Isaac Gym; no real deploy code; Commons Clause licence"
+ },
+ "amazon-far/LadderMan": {
+  "real": "yes, G1 (29-DoF, onboard D435i + Jetson Orin)",
+  "data": "single own OptiTrack mocap climbing clip + AMASS upper-body poses",
+  "note": "ONNX export; real deploy via separate EGalahad/sim2real repo",
+  "deploy_code": true
+ },
+ "omarrayyann/FetchMan": {
+  "real": "yes, G1 (73.3% reach-and-pick success)",
+  "data": "150k scripted sim demos (own procedural generation), then GRPO RL",
+  "note": "visuomotor BC+RL on frozen SONIC lower-body controller; no real-deploy code in README"
+ },
+ "OpenDriveLab/RoboNaldo": {
+  "real": "yes, G1 (onboard LiDAR-camera perception)",
+  "data": "single side-foot kick from human video (GVHMR + GMR retargeted)",
+  "note": "deploy code in companion RoboNaldo_Deploy repo (ONNX)",
+  "deploy_code": true
+ },
+ "intelligent-control-lab/spark": {
+  "real": "tool (safe-control toolbox); real demos on G1 (upper body, Apple Vision Pro perception)",
+  "data": "none (model-based safe control)",
+  "note": "framework, not a learned WBC; real agents for G1 and Galaxea R1 Lite; paper retitled"
+ },
+ "TeleHuman/OASIS": {
+  "real": "yes, G1 + 7-DoF three-fingered hands",
+  "data": "sim VR teleop demos (PICO, GMR -> Teleopit tracker)",
+  "note": "README: sim data-collection code + assets only; no policy training/deploy code"
+ },
+ "AllenHuangGit/SteadyTray": {
+  "real": "yes, G1 (29-DoF)",
+  "data": "none (RL from scratch, residual on RL base policy)",
+  "note": "training + MuJoCo sim2sim + G1 sim2real code; custom IsaacLab fork",
+  "deploy_code": true
+ },
+ "sesteban951/shooting-for-contact": {
+  "real": "tool (dynamic retargeting / trajopt); RL policies on its refs run zero-shot on G1",
+  "data": "human mocap gaits + single-rigid-body ROM trajectories (inputs to retargeting)",
+  "note": "repo = trajopt/MPC only, no RL training or deploy code; ~12 min trajopt per motion"
+ },
+ "Yutang-Lin/LessMimic": {
+  "real": "yes, G1",
+  "data": "44 retargeted human-object interaction motions (ResMimic-style teacher)",
+  "note": "README: code not released ('Code will be released'); mocap or depth for object geometry",
+  "time": "8x RTX 5090: ~24 h mimic teacher + ~1 h skill pre-train + ~24 h post-train + ~4 h distillation (paper App.)"
+ },
+ "WB-WaM/WB-WAM-Official": {
+  "real": "yes, G1 + 2 Wuji hands + RealSense D455 (body via SONIC)",
+  "data": "1880.2 h heterogeneous video+motion (9 external sources) + PICO recordings + robot teleop demos",
+  "note": "deploy supports only G1 + Wuji hands + 2-DoF D455 head; SONIC executes body",
+  "deploy_code": true
+ },
+ "OmniTrack-Humanoid/OmniTrack": {
+  "real": "yes, G1",
+  "data": "LAFAN1 + ~8 h CMU (AMASS)",
+  "note": "README: code release in progress (checkpoints, sim2sim, dataset unchecked)"
+ },
+ "lixinyao11/ContactMimic": {
+  "real": "yes, G1",
+  "data": "HUMOTO mocap (10 human-object interaction clips, retargeted)",
+  "note": "Isaac Lab training/playback; no real-deploy code in README; HUMOTO needs licence"
+ },
+ "lzyang2000/HANDOFF": {
+  "real": "yes, G1 (ZED-M camera, Jetson Thor)",
+  "data": "Bones Studio retargeted human motion (tracking teacher) + task rewards + AMP (recovery teacher)",
+  "note": "sim2sim + sim2real deploy included; README: bundled ckpt validated in sim only"
+ },
+ "TimerChen/RHINO": {
+  "real": "yes, H1 + Inspire hands + active ZED Mini neck (upper body only)",
+  "data": "own human-human-object mocap + RGB-D dataset + VR teleop manipulation demos",
+  "note": "upper body only, legs unused; ROS deploy code included"
+ },
+ "NVlabs/humanoidmimicgen": {
+  "real": "yes, G1",
+  "data": "teleop demos (1 Pico VR source demo per task, amplified in sim) + real teleop for co-training",
+  "note": "benchmark envs, G1 WBC, playback, sample training only; data-generation pipeline not in repo"
+ },
+ "ToberJ/reflex": {
+  "real": "yes, G1 (onboard RGB-D)",
+  "data": "BONES-SEED clip + AMASS clip (retargeted, reference + AMP)",
+  "note": "sim training/eval + checkpoints; README: real-robot deployment stack not released"
+ },
+ "NEBULIS-Lab/MimicX": {
+  "real": "sim only",
+  "data": "human videos (GVHMR + GMR retargeted) + BONES/AMASS/LaFAN1 clips",
+  "note": "per-motion tracking policies (BeyondMimic-style); no hardware experiment",
+  "time": "42.71 GPU-h total for the twelve-motion study (training+selection+evaluation, excl. shared warmstarts) (paper §5.7)"
+ },
+ "heaveho-humanoid/Heave-Ho": {
+  "real": "yes, 2-4 G1 + EngineAI PM01 (with humans)",
+  "data": "own recorded human pairs (video, retargeted) + IK-generated references; SONIC backbone",
+  "note": "README: sim2real deployment code not released; training only for two-robot box carry"
+ },
+ "kimodo-policy/kimodo-policy": {
+  "real": "yes, G1 + Dex3 hands",
+  "data": "teleop demos: 419 h public G1 datasets (HIW-500, UniFoLM-WBT, Humanoid Everyday) + own PICO teleop; frozen Kimodo-G1 prior",
+  "note": "VLA over frozen Kimodo-G1 + SONIC tracker; real-world deploy code included",
+  "time": "pretraining about 60 h on 16x H200 (1,000k steps) (paper)",
+  "deploy_code": true
+ },
+ "BIGAI-General-Vision-Lab/Zero-HLM": {
+  "real": "yes, G1 + Inspire RH56E2 hands",
+  "data": "sim teleop demos (45 source demos amplified to 4,800 generated) + smartphone-captured scenes",
+  "note": "only benchmark, sim datasets, GR00T checkpoints; data-gen pipeline and real deploy code 'coming'"
+ },
+ "Sage-PhysicalAI/EgoExplorer": {
+  "real": "tool (human capture toolkit + dataset); G1 retargeting in sim only",
+  "data": "own wearable capture (100 h human vision-motion-touch)",
+  "note": "capture/reconstruction toolkit, not a controller; InternRobotics/EgoExplorer redirects here"
+ },
+ "nicolejrkim/DTMR": {
+  "real": "tool (motion retargeting); policies on DTMR refs deployed on G1 via BeyondMimic",
+  "data": "BONES-SEED (2-h subset)",
+  "note": "offline retargeter (sampling MPC, MuJoCo Warp); no policy/deploy code",
+  "time": "retargeting: ~80-100x clip duration on 1x RTX 4090, about 200 GPU-hours for the 2-h corpus (paper)"
+ },
+ "WU-CVGL/DexWeave": {
+  "real": "yes, G1 + Inspire hands",
+  "data": "GRAB + HUMOTO + OMOMO + LAFAN1 (retargeted)",
+  "note": "README TODO: complete source not released; only retargeting eval/visualization code"
+ },
+ "multiplylabs/brace": {
+  "real": "yes, G1",
+  "data": "BONES-SEED (locomotion + object-manipulation subset)",
+  "note": "training, ONNX, sim2sim and G1 deploy code included; hardware bring-up left to operator",
+  "deploy_code": true
+ },
+ "Yutang-Lin/FIBER": {
+  "real": "yes, G1 (onboard RealSense)",
+  "note": "README: 'Code coming soon'; repo holds only README, paper PDF, images"
+ },
+ "Gepetto/LaCoLoco": {
+  "real": "humanoid sim only (H1); hardware only on Solo12 quadruped",
+  "data": "synthetic motions (H1/Solo12 controllers) + dog mocap retargeted to Solo12",
+  "note": "Isaac Lab v1.4.1 + rl_games; H1 policies not validated on hardware"
+ },
+ "amazon-far/FLoRe": {
+  "real": "yes, G1 (parallel grippers + wrist F/T)",
+  "data": "own robot-free UMI-style demos (handheld grippers + trackers); controller on retargeted clips (source unspecified)",
+  "note": "low-level controller + G1 deploy released; high-level policy training guide not yet",
+  "deploy_code": true
+ },
+ "ComputationalRobotics/GRASP_code": {
+  "real": "tool (physics-based retargeting); hardware demos: tracking policies on real humanoids, open-loop playback on dexterous hands",
+  "data": "OakInk2 (hands); LAFAN1 + AMASS + OMOMO (G1)",
+  "note": "retargeting library; real humanoid not named in §7.3 (sim uses G1); no deploy code"
+ },
+ "open-gigaai/giga-brain-wbc": {
+  "real": "yes, G1 + Maker L01",
+  "data": "Bones-Seed + MotionMillion + MotionDecode (retargeted, terrain-annotated)",
+  "note": "Isaac Lab training, ONNX, sim2sim and real G1 / L01 deploy code included",
+  "deploy_code": true
+ },
+ "RunpeiDong/HERO": {
+  "real": "yes, G1 + Dex3 hands",
+  "data": "AMASS (8K sequences) + 8K IK reaching targets; 3 h own mocap for residual FK/odometry",
+  "note": "train/export/sim2sim in README; no real-robot deploy section; row title is outdated arXiv title"
+ },
+ "ylyem9x/BeJEPA-project": {
+  "real": "yes, G1",
+  "data": "LAFAN1 + SONIC/Bones clips (2,000 G1 clips, ~4.78 h)",
+  "note": "CC BY-NC 4.0; built on BFM-Zero; no real-robot deploy code found (MuJoCo eval)"
+ },
+ "LambdaHumanoid/EgoAlign": {
+  "real": "yes, G1 (zero-shot, SONIC)",
+  "data": "own egocentric human demos (wearable capture), no robot data",
+  "note": "data-processing pipeline only; VLA training recipe not released (points to OpenPI)"
+ },
+ "JianuoCao/TEXEDO": {
+  "real": "yes, G1 (SONIC tracker)",
+  "data": "AMASS (HumanML3D text) + CLAW",
+  "note": "text-to-motion + verifiers; executed by SONIC; no robot deploy code"
+ },
+ "JiahengHu/SLAC": {
+  "real": "yes, Tiago (wheeled bimanual mobile manipulator, not a humanoid)",
+  "data": "none (unsupervised sim pretraining + real-world RL, no demos)",
+  "note": "not a humanoid; iGibson code, downstream task only in sim; real Tiago via tiago_gym"
+ },
+ "engineai-robotics/Awaken-HI": {
+  "real": "yes, EngineAI T800",
+  "data": "Awaken-Human (~50,000 h egocentric video + whole-body human motion) + ~150 h T800 teleop",
+  "note": "no code or weights yet (README TODO); repo is project page + README",
+  "released": false
+ },
+ "mturan33/isaac-g1-ulc": {
+  "real": "sim only (G1)",
+  "data": "none (RL from scratch, curriculum)",
+  "note": "workshop paper; README: 1x RTX 5070 Ti Laptop; no hardware results"
+ },
+ "mileret/ViT-H-release": {
+  "real": "yes, G1",
+  "data": "AMASS + BONES-SEED + BEDLAM + BEDLAM2.0 + Human3.6M (GMR-retargeted, 383.8 h) + 16.7 h web videos",
+  "note": "inference + pre-training code only; deploy/teleop and post-training code not yet released"
+ },
+ "generalroboticslab/codance": {
+  "real": "yes, G1",
+  "data": "single paired-dancing video (reconstructed, retargeted, compliance-augmented)",
+  "note": "real-robot deploy code included; mjlab fork",
+  "time": "about 37 h (decoupled policy) and 29 h (whole-body tracker) on 1x NVIDIA L40S (paper)",
+  "deploy_code": true
+ },
+ "DreamMimic/DreamMimic": {
+  "real": "sim only (SMPL-X humanoid; G1 qualitative in sim)",
+  "data": "OMOMO + BEHAVE (HOI, processed via InterAct)",
+  "note": "built on InterMimic; Isaac Gym required; no hardware"
+ },
+ "bb0928/FORGE": {
+  "real": "yes, G1",
+  "data": "none (RL on sampled task-space commands; no human motion references)",
+  "note": "README: base-policy training, MuJoCo and real-robot deploy scripts not yet open-sourced; Isaac Gym"
+ },
+ "yliu-cs/HuGe": {
+  "real": "yes, G1 (VLA on pretrained SONIC controller)",
+  "data": "egocentric human data (EgoDex, EgoVerse, Xperience-10M) + BEHAVIOR-1K sim + G1 teleop (Humanoid Everyday, UniFoLM-WBT); >2,000 h",
+  "note": "VLA predicting SONIC motion tokens; README has real-robot deployment section"
+ },
+ "lzyang2000/cbf-rl-demo": {
+  "real": "yes, G1 (locomotion: obstacle avoidance, stair climbing)",
+  "data": "none (RL from scratch)",
+  "note": "repo is only the 2D single-integrator navigation demo; no G1 humanoid code"
+ },
+ "Kyk0/sonic-k1": {
+  "real": "yes, Booster K1",
+  "data": "Bones-SEED (retargeted to K1 with UMR)",
+  "note": "fork of NVlabs/GR00T-WholeBodyControl; K1 deploy code included; code Apache-2.0, weights CC BY-NC 4.0",
+  "time": "50k iters on 1 shared H100 NVL, 135.4 h wall-clock (~103 h unshared) + 9.2 h post-train on 1 RTX PRO 6000 (paper)"
+ },
+ "GalaxyGeneralRobotics/ALV": {
+  "real": "yes, G1 (vision stage, 4 teleop tasks)",
+  "data": "own mocap (2,530 h in-house) + OMG/MotionMillion subsets; 11.1 h G1 teleop (vision stage)",
+  "note": "README: releases Action and Language stages only (no vision / real-G1 stage); high-level generator over a tracker"
+ },
+ "Zili1000/ForgetMimic": {
+  "real": "yes, G1 + H2",
+  "data": "LAFAN1 (12 clips)",
+  "note": "mjlab-based; base checkpoint and ONNX export included, no robot runtime in repo"
+ },
+ "YeWR/EPO": {
+  "real": "yes, G1",
+  "data": "none (goal-conditioned RL on sampled commands)",
+  "note": "policies + energy checkpoints and training code; Isaac Lab 2.2; ONNX export, no robot deploy code"
+ },
+ "YutoShibata07/REACT-HHI": {
+  "real": "yes, G1 (with human partner)",
+  "data": "Inter-X (5 contact-rich human-human interactions)",
+  "note": "README: code not released yet (placeholder with GIFs only)"
+ },
+ "robbyant-research/DKWBC": {
+  "real": "yes, G1",
+  "data": "BONES-SEED (128.5 h, G1-retargeted); LAFAN for baseline comparisons",
+  "note": "repo is the project-page website only; no code",
+  "not_paper_code": true
+ },
+ "crystalccy1/MemoryBeforeGoal": {
+  "real": "yes, G1 (VLA on SONIC)",
+  "data": "scripted-expert sim demos (100/task) + 15 teleop demos per real task",
+  "note": "real-G1 deploy code and 51 checkpoints released; low-level via SONIC",
+  "deploy_code": true
+ },
+ "mwondering/echo-bfm": {
+  "real": "yes, G1",
+  "data": "MotionDecode + BONES-SEED + 100STYLE + LAFAN1 (~1,236 h; AMASS excluded)",
+  "note": "repo is project-website source only; no code",
+  "not_paper_code": true
+ },
+ "labicon/HuGo": {
+  "real": "yes, G1 (on SONIC low-level)",
+  "data": "none (LLM-written high-level policy code; no demos or reward design)",
+  "note": "official repo holds only project-page files (docs/); no code released",
+  "time": "a few hours per policy, ~ten dollars API; sims on single L40S (paper)"
+ },
+ "Lab-RoCoCo-Sapienza/semantic-WBC": {
+  "real": "yes, G1 (qualitative)",
+  "data": "human motion clips via BeyondMimic per-clip policies (source not stated)",
+  "note": "deploy bundle on RoboJuDo (G1 PC2 + PC listener); no policy training code; ONNX via optional zip"
+ },
+ "ee-root-compliance/hiearchical_compliance": {
+  "real": "yes, G1 (+ RealSense D435)",
+  "data": "AMASS",
+  "note": "also holds CEER2 (arXiv 2609.38709); Isaac Lab train/eval; no robot deploy code in repo",
+  "time": "CEER1: 8 h on 4x L40S, 16,384 envs; CEER2: low-level ~6 h + high-level ~2 h on 8x L40S (papers)"
+ },
+ "liushaohuai5/EfficientZero_Multitask": {
+  "real": "sim only (HumanoidBench, Unitree H1 in sim)",
+  "data": "none (online multi-task model-based RL)",
+  "note": "tree-search latency flagged by authors as a real-world deployment limitation",
+  "time": "~10 h on 2x A40 for Medium task suite (paper)"
+ },
+ "ut-amrl/VOFA": {
+  "real": "yes, Booster T1",
+  "data": "AMASS (low-level FALCON); high-level RL teacher + DAgger student",
+  "note": "README: deployment 'In progress...'; Isaac Gym; train/eval code + HF checkpoints; non-commercial licence"
+ },
+ "XZDang13/trustmimic": {
+  "real": "sim only (G1 in Newton / MuJoCo Warp)",
+  "data": "BONES-SEED (G1-retargeted, 223 h train) + LAFAN1",
+  "note": "built on SuperMimic; no hardware experiment or deploy code",
+  "time": "1.2-1.3 h to reach SuperMimic's final return (baseline 25k iters: 2.5-2.6 h); one RTX 6000 Ada per run (paper)"
+ },
+ "correlllab/h12_adaptive_policy": {
+  "real": "yes, H1-2",
+  "data": "none (RL with sampled hand forces + upper-body pose curriculum)",
+  "note": "checkpoints + MuJoCo and real H1-2 DDS deploy included; no training code in repo"
+ },
+ "lzyang2000/csf": {
+  "real": "yes, G1 (with pretrained SONIC tracker)",
+  "data": "none (training-free filter over frozen motion generators)",
+  "note": "inference demo needs 24 GB GPU; no robot runtime code seen in repo",
+  "time": "training-free (paper)"
+ },
+ "AIGeeksGroup/HumanoidTTT": {
+  "real": "yes, G1 (HoloMotion tracker)",
+  "data": "none (frozen OMG generator + HoloMotion; online Double-DQN on reuse feedback)",
+  "note": "repo is the reuse/consolidation library only (generator and tracker external); checkpoint on HF"
+ },
+ "hhuang-code/One-shot-WBM": {
+  "real": "sim only (H1, Isaac Gym -> MuJoCo sim2sim)",
+  "data": "CMU MoCap (~130 walking clips + one target clip)",
+  "note": "needs expressive-humanoid sibling repo and Isaac Gym; MuJoCo sim2sim only"
+ },
+ "EgoLoAF/EgoLoAF-Official": {
+  "real": "yes, G1 + LinkerHand O6",
+  "data": "own egocentric human demos (150 per task; 1,000 h dataset released)",
+  "note": "README: code coming soon (placeholder)"
+ },
+ "LooperMuscle/Code": {
+  "real": "yes, G1 (via Holosoma)",
+  "data": "LAFAN1 (40 sequences); KungfuBot2 motion for hardware demo",
+  "note": "Holosoma-based deploy stack; hardware policy retrained under deployable obs, MJLab checkpoint not transferred",
+  "time": "~45 min on one RTX 4090D, 4096 envs (40-sequence LAFAN1 benchmark, MJLab) (paper)",
+  "fast": true,
+  "deploy_code": true
+ },
+ "wt-umi/WTUMI-Hardware": {
+  "real": "yes, G1 (+ WT-UMI tactile interface)",
+  "data": "human demos with the wearable WT-UMI + G1 teleop demos",
+  "note": "CAD/BOM for the tactile interface only; no policy or training code"
  }
 }

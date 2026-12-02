@@ -90,14 +90,7 @@
   "pushed": "2026-11-30",
   "readme_len": 18577,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -238,10 +231,7 @@
   "pushed": "2026-11-20",
   "readme_len": 400,
   "code_released": false,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -322,14 +312,10 @@
   "pushed": "2026-12-01",
   "readme_len": 20308,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -350,14 +336,7 @@
   "pushed": "2026-11-30",
   "readme_len": 7653,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "LAFAN1"
-  ],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -438,12 +417,7 @@
   "pushed": "2026-11-20",
   "readme_len": 4518,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -464,12 +438,7 @@
   "pushed": "2026-10-15",
   "readme_len": 3139,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -526,13 +495,10 @@
   "pushed": "2026-11-28",
   "readme_len": 5199,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
   "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX",
+   "MuJoCo sim2sim"
+  ]
  },
  {
   "starred": false,
@@ -577,19 +543,7 @@
   "pushed": "2026-11-18",
   "readme_len": 18109,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "LAFAN1"
-  ],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": [
-   "iterations for every method, as in BlinkMimic, and at least 6 minutes of\n  training: BlinkMimic trains its 3500 iterations (6",
-   "Train and evaluate on one GPU (about 5 minutes of training on an H100):"
-  ]
+  "deploy": []
  },
  {
   "starred": false,
@@ -622,13 +576,7 @@
   "pushed": "2026-10-17",
   "readme_len": 2014,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": true,
@@ -649,18 +597,8 @@
   "pushed": "2026-11-03",
   "readme_len": 13452,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "LAFAN1"
-  ],
   "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": [
-   "in **2.9 min of training on one RTX 4090** (mean of 3 seeds), and to 0",
-   "*Each policy after 3.1 min of training (seed 0), on `fallAndGetUp1_subject1`: the first"
+   "ONNX"
   ]
  },
  {
@@ -742,16 +680,11 @@
   "pushed": "2026-11-11",
   "readme_len": 61892,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
    "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -797,10 +730,7 @@
   "pushed": "2026-11-10",
   "readme_len": 113,
   "code_released": false,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -869,15 +799,11 @@
   "pushed": "2026-11-05",
   "readme_len": 3728,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX",
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -923,19 +849,7 @@
   "pushed": "2026-12-02",
   "readme_len": 6362,
   "code_released": true,
-  "robots": [
-   "G1",
-   "Booster T1"
-  ],
-  "datasets": [
-   "LAFAN1",
-   "AMASS",
-   "OMOMO"
-  ],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -1076,12 +990,9 @@
   "pushed": "2026-11-08",
   "readme_len": 6821,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -1162,15 +1073,10 @@
   "pushed": "2026-12-01",
   "readme_len": 8774,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -1253,20 +1159,11 @@
   "pushed": "2026-11-11",
   "readme_len": 10632,
   "code_released": true,
-  "robots": [
-   "G1",
-   "Booster T1"
-  ],
-  "datasets": [
-   "LAFAN1",
-   "PHUMA"
-  ],
   "deploy": [
    "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -1347,18 +1244,10 @@
   "pushed": "2026-11-11",
   "readme_len": 21397,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "LAFAN1"
-  ],
   "deploy": [
    "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -1380,14 +1269,9 @@
   "pushed": "2026-11-02",
   "readme_len": 9710,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -1408,15 +1292,7 @@
   "pushed": "2026-10-27",
   "readme_len": 41999,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "ONNX",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -1474,17 +1350,7 @@
   "pushed": "2026-11-03",
   "readme_len": 12083,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "AMASS"
-  ],
-  "deploy": [
-   "ONNX",
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -1530,14 +1396,10 @@
   "pushed": "2026-11-05",
   "readme_len": 11141,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -1618,14 +1480,7 @@
   "pushed": "2026-10-14",
   "readme_len": 2621,
   "code_released": false,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -1730,14 +1585,7 @@
   "pushed": "2026-10-20",
   "readme_len": 4184,
   "code_released": false,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -1770,17 +1618,7 @@
   "pushed": "2026-11-02",
   "readme_len": 10810,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "LAFAN1",
-   "AMASS"
-  ],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -1885,15 +1723,7 @@
   "pushed": "2026-11-26",
   "readme_len": 39108,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "ONNX",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -1914,12 +1744,7 @@
   "pushed": "2026-10-23",
   "readme_len": 19390,
   "code_released": true,
-  "robots": [],
-  "datasets": [
-   "AMASS"
-  ],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -1952,17 +1777,9 @@
   "pushed": "2026-11-17",
   "readme_len": 8005,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "LAFAN1"
-  ],
   "deploy": [
-   "ONNX",
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -2055,16 +1872,7 @@
   "pushed": "2026-11-17",
   "readme_len": 12144,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "AMASS"
-  ],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -2109,12 +1917,7 @@
   "pushed": "2026-10-11",
   "readme_len": 2239,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -2207,14 +2010,9 @@
   "pushed": "2026-12-02",
   "readme_len": 14607,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim"
+  ]
  },
  {
   "starred": false,
@@ -2283,16 +2081,10 @@
   "pushed": "2026-11-09",
   "readme_len": 14078,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
    "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -2349,16 +2141,9 @@
   "pushed": "2026-11-06",
   "readme_len": 23444,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -2487,12 +2272,7 @@
   "pushed": "2026-10-04",
   "readme_len": 6359,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -2561,20 +2341,7 @@
   "pushed": "2026-10-30",
   "readme_len": 6562,
   "code_released": true,
-  "robots": [
-   "G1",
-   "H1",
-   "Booster T1"
-  ],
-  "datasets": [
-   "LAFAN1",
-   "PHUMA",
-   "100STYLE"
-  ],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -2607,12 +2374,7 @@
   "pushed": "2026-10-09",
   "readme_len": 3312,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -2645,14 +2407,7 @@
   "pushed": "2026-10-19",
   "readme_len": 11115,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -2769,14 +2524,7 @@
   "pushed": "2026-10-21",
   "readme_len": 10627,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -2798,17 +2546,7 @@
   "pushed": "2026-09-30",
   "readme_len": 7170,
   "code_released": true,
-  "robots": [
-   "G1",
-   "H2"
-  ],
-  "datasets": [
-   "OMOMO"
-  ],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -2829,14 +2567,11 @@
   "pushed": "2026-09-26",
   "readme_len": 6846,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX",
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -2929,10 +2664,7 @@
   "pushed": "2026-09-29",
   "readme_len": 108,
   "code_released": false,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -2965,15 +2697,7 @@
   "pushed": "2026-11-09",
   "readme_len": 3879,
   "code_released": true,
-  "robots": [
-   "G1",
-   "H2"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -3246,14 +2970,7 @@
   "pushed": "2026-10-07",
   "readme_len": 4838,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "ONNX"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -3346,14 +3063,9 @@
   "pushed": "2026-11-27",
   "readme_len": 4704,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
    "ONNX"
-  ],
-  "train_time_snippets": []
+  ]
  },
  {
   "starred": false,
@@ -3458,12 +3170,7 @@
   "pushed": "2026-09-25",
   "readme_len": 5824,
   "code_released": true,
-  "robots": [],
-  "datasets": [
-   "OMOMO"
-  ],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -3497,14 +3204,9 @@
   "pushed": "2026-08-21",
   "readme_len": 5194,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -3525,18 +3227,11 @@
   "pushed": "2026-11-14",
   "readme_len": 4675,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "AMASS"
-  ],
   "deploy": [
    "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -3557,12 +3252,9 @@
   "pushed": "2026-10-24",
   "readme_len": 4426,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -3679,15 +3371,7 @@
   "pushed": "2026-08-05",
   "readme_len": 7486,
   "code_released": true,
-  "robots": [
-   "G1",
-   "Go2/quadruped"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -3744,16 +3428,9 @@
   "pushed": "2026-08-01",
   "readme_len": 1905,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
    "ONNX",
-   "real deploy code"
-  ],
-  "train_time_snippets": [
-   "requiring far less wall-clock time than PPO: where FastSAC trains in about 15 minutes but underperforms, and PPO achieves stronger resu"
+   "real-robot deploy"
   ]
  },
  {
@@ -3799,16 +3476,10 @@
   "pushed": "2026-09-25",
   "readme_len": 6364,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
    "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -3913,16 +3584,7 @@
   "pushed": "2026-07-15",
   "readme_len": 6464,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -3955,12 +3617,7 @@
   "pushed": "2026-07-10",
   "readme_len": 4822,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -3997,19 +3654,10 @@
   "pushed": "2026-10-04",
   "readme_len": 7988,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "AMASS",
-   "HumanML3D",
-   "100STYLE"
-  ],
   "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -4162,12 +3810,7 @@
   "pushed": "2026-06-24",
   "readme_len": 5658,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -4188,12 +3831,7 @@
   "pushed": "2026-08-10",
   "readme_len": 6072,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -4214,14 +3852,11 @@
   "pushed": "2026-07-10",
   "readme_len": 17365,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+   "ONNX",
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -4290,12 +3925,7 @@
   "pushed": "2026-10-12",
   "readme_len": 10193,
   "code_released": false,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -4340,13 +3970,7 @@
   "pushed": "2026-10-04",
   "readme_len": 24606,
   "code_released": true,
-  "robots": [
-   "G1",
-   "Go2/quadruped"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -4367,15 +3991,7 @@
   "pushed": "2026-09-30",
   "readme_len": 10669,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "ONNX",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -4396,15 +4012,9 @@
   "pushed": "2026-10-22",
   "readme_len": 11552,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "ONNX",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -4449,10 +4059,9 @@
   "pushed": "2026-06-15",
   "readme_len": 6965,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -4521,16 +4130,11 @@
   "pushed": "2026-06-15",
   "readme_len": 17804,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
    "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -4563,15 +4167,7 @@
   "pushed": "2026-11-08",
   "readme_len": 9477,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "ONNX",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": true,
@@ -4592,12 +4188,7 @@
   "pushed": "2026-06-10",
   "readme_len": 5516,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -4618,12 +4209,11 @@
   "pushed": "2026-11-24",
   "readme_len": 5219,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "ONNX",
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": true,
@@ -4644,12 +4234,9 @@
   "pushed": "2026-06-16",
   "readme_len": 7443,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -4754,15 +4341,7 @@
   "pushed": "2026-09-23",
   "readme_len": 14795,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "ONNX",
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -4795,14 +4374,9 @@
   "pushed": "2026-09-15",
   "readme_len": 12849,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "ONNX"
-  ],
-  "train_time_snippets": []
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -4847,12 +4421,7 @@
   "pushed": "2026-06-08",
   "readme_len": 4395,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -4873,12 +4442,7 @@
   "pushed": "2026-10-16",
   "readme_len": 3615,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -4947,12 +4511,10 @@
   "pushed": "2026-09-17",
   "readme_len": 4998,
   "code_released": true,
-  "robots": [
-   "Booster T1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -5036,15 +4598,7 @@
   "pushed": "2026-10-09",
   "readme_len": 16626,
   "code_released": true,
-  "robots": [
-   "Fourier GR1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -5077,14 +4631,7 @@
   "pushed": "2026-11-02",
   "readme_len": 8835,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -5117,15 +4664,7 @@
   "pushed": "2026-06-20",
   "readme_len": 10663,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "ONNX",
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -5146,16 +4685,7 @@
   "pushed": "2026-10-04",
   "readme_len": 12571,
   "code_released": true,
-  "robots": [
-   "G1",
-   "H1",
-   "Booster T1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -5212,14 +4742,9 @@
   "pushed": "2026-04-30",
   "readme_len": 6425,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
   "deploy": [
-   "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -5264,14 +4789,7 @@
   "pushed": "2026-04-22",
   "readme_len": 4098,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "AMASS"
-  ],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -5376,16 +4894,9 @@
   "pushed": "2026-04-30",
   "readme_len": 6425,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -5454,15 +4965,11 @@
   "pushed": "2026-11-05",
   "readme_len": 7959,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX",
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -5507,15 +5014,10 @@
   "pushed": "2026-10-13",
   "readme_len": 10729,
   "code_released": true,
-  "robots": [
-   "H1"
-  ],
-  "datasets": [],
   "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -5632,12 +5134,7 @@
   "pushed": "2026-03-05",
   "readme_len": 3255,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -5670,13 +5167,10 @@
   "pushed": "2026-04-22",
   "readme_len": 1680,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
   "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX",
+   "MuJoCo sim2sim"
+  ]
  },
  {
   "starred": false,
@@ -5697,12 +5191,7 @@
   "pushed": "2026-03-10",
   "readme_len": 1844,
   "code_released": false,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -5723,12 +5212,7 @@
   "pushed": "2026-11-07",
   "readme_len": 3332,
   "code_released": false,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -5761,17 +5245,11 @@
   "pushed": "2026-10-15",
   "readme_len": 8869,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "AMASS"
-  ],
   "deploy": [
    "ONNX",
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -5804,15 +5282,10 @@
   "pushed": "2026-10-13",
   "readme_len": 3797,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
    "ONNX",
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim"
+  ]
  },
  {
   "starred": false,
@@ -5893,16 +5366,7 @@
   "pushed": "2026-06-10",
   "readme_len": 4633,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -5923,14 +5387,7 @@
   "pushed": "2026-06-06",
   "readme_len": 19346,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -6071,10 +5528,9 @@
   "pushed": "2026-08-12",
   "readme_len": 4042,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -6095,12 +5551,7 @@
   "pushed": "2026-10-22",
   "readme_len": 4320,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -6133,10 +5584,7 @@
   "pushed": "2026-10-14",
   "readme_len": 9530,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -6229,14 +5677,10 @@
   "pushed": "2026-07-07",
   "readme_len": 12133,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
   "deploy": [
    "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -6269,19 +5713,7 @@
   "pushed": "2026-06-05",
   "readme_len": 12374,
   "code_released": true,
-  "robots": [
-   "G1",
-   "H1"
-  ],
-  "datasets": [
-   "AMASS",
-   "Motion-X",
-   "HumanML3D"
-  ],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -6326,15 +5758,9 @@
   "pushed": "2026-12-01",
   "readme_len": 6860,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "ONNX",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -6727,19 +6153,11 @@
   "pushed": "2026-09-23",
   "readme_len": 12515,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "AMASS",
-   "OMOMO"
-  ],
   "deploy": [
    "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -6772,12 +6190,10 @@
   "pushed": "2026-07-17",
   "readme_len": 13000,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
   "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -6822,12 +6238,7 @@
   "pushed": "2026-09-02",
   "readme_len": 2818,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -6884,10 +6295,9 @@
   "pushed": "2025-12-24",
   "readme_len": 8893,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -6980,23 +6390,7 @@
   "pushed": "2026-10-22",
   "readme_len": 30785,
   "code_released": true,
-  "robots": [
-   "G1",
-   "H1",
-   "H2",
-   "Booster T1",
-   "Fourier GR1",
-   "Galaxea R1"
-  ],
-  "datasets": [
-   "LAFAN1",
-   "AMASS",
-   "OMOMO"
-  ],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -7065,12 +6459,9 @@
   "pushed": "2026-08-31",
   "readme_len": 6796,
   "code_released": true,
-  "robots": [
-   "Booster T1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -7103,13 +6494,9 @@
   "pushed": "2025-10-03",
   "readme_len": 1570,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
   "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim"
+  ]
  },
  {
   "starred": false,
@@ -7154,13 +6541,7 @@
   "pushed": "2026-05-29",
   "readme_len": 3075,
   "code_released": true,
-  "robots": [
-   "H1",
-   "Go2/quadruped"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -7205,18 +6586,10 @@
   "pushed": "2026-06-04",
   "readme_len": 10470,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "LAFAN1"
-  ],
   "deploy": [
    "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -7275,15 +6648,10 @@
   "pushed": "2026-02-17",
   "readme_len": 9630,
   "code_released": true,
-  "robots": [
-   "G1",
-   "Booster T1"
-  ],
-  "datasets": [],
   "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -7376,17 +6744,7 @@
   "pushed": "2026-10-16",
   "readme_len": 7093,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "LAFAN1"
-  ],
-  "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -7515,14 +6873,9 @@
   "pushed": "2025-08-08",
   "readme_len": 3194,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim"
+  ]
  },
  {
   "starred": false,
@@ -7555,18 +6908,11 @@
   "pushed": "2026-07-01",
   "readme_len": 8489,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "LAFAN1",
-   "AMASS"
-  ],
   "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX",
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -7587,12 +6933,7 @@
   "pushed": "2025-09-28",
   "readme_len": 1738,
   "code_released": false,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -7613,16 +6954,7 @@
   "pushed": "2025-07-21",
   "readme_len": 3266,
   "code_released": true,
-  "robots": [
-   "G1",
-   "H1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -7655,12 +6987,7 @@
   "pushed": "2026-07-17",
   "readme_len": 4714,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -7729,10 +7056,7 @@
   "pushed": "2025-06-05",
   "readme_len": 14030,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -7789,13 +7113,7 @@
   "pushed": "2026-02-08",
   "readme_len": 14511,
   "code_released": true,
-  "robots": [
-   "G1",
-   "H2"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -7828,15 +7146,7 @@
   "pushed": "2026-09-20",
   "readme_len": 5759,
   "code_released": true,
-  "robots": [
-   "Go2/quadruped"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -7869,17 +7179,10 @@
   "pushed": "2026-04-09",
   "readme_len": 6347,
   "code_released": true,
-  "robots": [
-   "G1",
-   "Booster T1",
-   "Go2/quadruped"
-  ],
-  "datasets": [],
   "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -7912,15 +7215,7 @@
   "pushed": "2025-11-19",
   "readme_len": 3210,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -7941,10 +7236,7 @@
   "pushed": "2026-04-01",
   "readme_len": 3311,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -8002,14 +7294,10 @@
   "pushed": "2025-05-16",
   "readme_len": 2285,
   "code_released": true,
-  "robots": [
-   "G1",
-   "H1",
-   "Go2/quadruped"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -8054,10 +7342,7 @@
   "pushed": "2025-06-19",
   "readme_len": 1130,
   "code_released": false,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -8091,12 +7376,7 @@
   "pushed": "2025-08-24",
   "readme_len": 4003,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -8165,12 +7445,7 @@
   "pushed": "2025-09-16",
   "readme_len": 12084,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": true,
@@ -8193,12 +7468,11 @@
   "pushed": "2026-09-08",
   "readme_len": 8040,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "ONNX",
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -8219,12 +7493,9 @@
   "pushed": "2025-04-14",
   "readme_len": 2981,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "MuJoCo sim2sim"
+  ]
  },
  {
   "starred": false,
@@ -8245,15 +7516,7 @@
   "pushed": "2025-06-17",
   "readme_len": 14014,
   "code_released": true,
-  "robots": [
-   "G1",
-   "H1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -8298,16 +7561,10 @@
   "pushed": "2026-10-09",
   "readme_len": 16377,
   "code_released": true,
-  "robots": [
-   "G1",
-   "Galaxea R1"
-  ],
-  "datasets": [],
   "deploy": [
    "ONNX",
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -8331,15 +7588,9 @@
   "pushed": "2026-12-01",
   "readme_len": 6860,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "ONNX",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "ONNX"
+  ]
  },
  {
   "starred": false,
@@ -8408,10 +7659,7 @@
   "pushed": "2024-09-27",
   "readme_len": 5752,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -8468,17 +7716,10 @@
   "pushed": "2025-07-30",
   "readme_len": 22305,
   "code_released": true,
-  "robots": [
-   "H1"
-  ],
-  "datasets": [
-   "AMASS"
-  ],
   "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -8607,13 +7848,7 @@
   "pushed": "2024-07-01",
   "readme_len": 3788,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": true,
@@ -8634,16 +7869,7 @@
   "pushed": "2025-02-21",
   "readme_len": 25310,
   "code_released": true,
-  "robots": [
-   "H1"
-  ],
-  "datasets": [
-   "AMASS"
-  ],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -8664,10 +7890,9 @@
   "pushed": "2024-11-07",
   "readme_len": 2912,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": [
+   "ONNX"
+  ]
  },
  {
   "starred": true,
@@ -8688,16 +7913,7 @@
   "pushed": "2025-02-21",
   "readme_len": 25310,
   "code_released": true,
-  "robots": [
-   "H1"
-  ],
-  "datasets": [
-   "AMASS"
-  ],
-  "deploy": [
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": true,
@@ -8718,10 +7934,7 @@
   "pushed": "2025-03-30",
   "readme_len": 5941,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -8754,12 +7967,7 @@
   "pushed": "2026-12-01",
   "readme_len": 8856,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -8792,17 +8000,9 @@
   "pushed": "2026-11-21",
   "readme_len": 18205,
   "code_released": true,
-  "robots": [
-   "G1",
-   "H1",
-   "Booster T1"
-  ],
-  "datasets": [],
   "deploy": [
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -8835,10 +8035,7 @@
   "pushed": "2025-10-17",
   "readme_len": 4412,
   "code_released": true,
-  "robots": [],
-  "datasets": [],
-  "deploy": [],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -8871,20 +8068,11 @@
   "pushed": "2026-12-01",
   "readme_len": 5428,
   "code_released": true,
-  "robots": [
-   "G1",
-   "Booster T1"
-  ],
-  "datasets": [
-   "LAFAN1",
-   "OMOMO"
-  ],
   "deploy": [
    "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -8929,14 +8117,9 @@
   "pushed": "2025-08-08",
   "readme_len": 3194,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
   "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim"
+  ]
  },
  {
   "starred": false,
@@ -8981,18 +8164,11 @@
   "pushed": "2026-01-06",
   "readme_len": 21985,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "AMASS"
-  ],
   "deploy": [
    "ONNX",
-   "sim2sim",
-   "real deploy code"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim",
+   "real-robot deploy"
+  ]
  },
  {
   "starred": false,
@@ -9037,17 +8213,7 @@
   "pushed": "2026-11-18",
   "readme_len": 20792,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": [
-   "On four H100s it reaches Holosoma's own tracking bar after 0.77 minutes\nof training, 12",
-   "<img alt=\"Learning curves over 15 minutes of training: XSoma on four GPUs rises within a minute, XSoma"
-  ]
+  "deploy": []
  },
  {
   "starred": false,
@@ -9068,14 +8234,7 @@
   "pushed": "2026-11-21",
   "readme_len": 1423,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+  "deploy": []
  },
  {
   "starred": false,
@@ -9096,16 +8255,9 @@
   "pushed": "2026-11-29",
   "readme_len": 18164,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "LAFAN1"
-  ],
   "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": []
+   "MuJoCo sim2sim"
+  ]
  },
  {
   "starred": false,
@@ -9126,19 +8278,8 @@
   "pushed": "2026-11-24",
   "readme_len": 59793,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "LAFAN1"
-  ],
   "deploy": [
-   "ONNX",
-   "sim2sim"
-  ],
-  "train_time_snippets": [
-   "![Same 3 minutes of training: InstantTrack v1",
-   "checkpoint is saved every 3 minutes of training wall-clock and evaluated offline afterwards, so"
+   "ONNX"
   ]
  },
  {
@@ -9160,19 +8301,6 @@
   "pushed": "2026-11-26",
   "readme_len": 19818,
   "code_released": true,
-  "robots": [
-   "G1"
-  ],
-  "datasets": [
-   "LAFAN1",
-   "AMASS"
-  ],
-  "deploy": [
-   "sim2sim"
-  ],
-  "train_time_snippets": [
-   "- **[2026-11]** Not only fast but also accurate: after 20 minutes of training the held-out MPJPE is 18 mm (the first",
-   "It is also more accurate: after 20 minutes of training the three seeds track the held-out"
-  ]
+  "deploy": []
  }
 ]
